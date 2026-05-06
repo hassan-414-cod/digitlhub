@@ -1,0 +1,174 @@
+/** @import must precede all other statements */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /**
+   * Tailwind CSS theme
+   * tailwind.config.ts expects the following color variables to be expressed as HSL values.
+   * A different format will require also updating the theme in tailwind.config.ts.
+  */
+  :root {
+    --background: 42 25% 94%;
+    --foreground: 140 20% 20%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 140 20% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 140 20% 20%;
+
+    --primary: 140 30% 35%;
+    --primary-foreground: 42 25% 98%;
+
+    --secondary: 120 25% 50%;
+    --secondary-foreground: 42 25% 98%;
+
+    --muted: 42 20% 88%;
+    --muted-foreground: 140 15% 50%;
+
+    --accent: 100 35% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 140 20% 85%;
+    --input: 42 20% 92%;
+    --ring: 140 30% 40%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 42 25% 96%;
+
+    --sidebar-foreground: 140 20% 25%;
+
+    --sidebar-primary: 140 30% 35%;
+
+    --sidebar-primary-foreground: 42 25% 98%;
+
+    --sidebar-accent: 120 25% 50%;
+
+    --sidebar-accent-foreground: 0 0% 100%;
+
+    --sidebar-border: 140 20% 85%;
+
+    --sidebar-ring: 140 30% 40%;
+  }
+
+  .dark {
+    --background: 140 20% 15%;
+    --foreground: 42 25% 95%;
+
+    --card: 140 20% 20%;
+    --card-foreground: 42 25% 95%;
+
+    --popover: 140 20% 20%;
+    --popover-foreground: 42 25% 95%;
+
+    --primary: 120 30% 60%;
+    --primary-foreground: 140 20% 15%;
+
+    --secondary: 100 35% 50%;
+    --secondary-foreground: 42 25% 98%;
+
+    --muted: 140 20% 30%;
+    --muted-foreground: 42 20% 70%;
+
+    --accent: 100 40% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 140 20% 25%;
+    --input: 140 20% 28%;
+    --ring: 100 35% 60%;
+    --sidebar-background: 140 20% 15%;
+    --sidebar-foreground: 42 25% 90%;
+    --sidebar-primary: 120 30% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 100 35% 50%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 140 20% 25%;
+    --sidebar-ring: 100 35% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  :where(p, span, li, h1, h2, h3, h4, h5, h6, a, button, label, td, th) {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  pre,
+  code {
+    overflow-x: auto;
+    white-space: pre;
+  }
+}
+
+/* Custom animation and component styles */
+@layer components {
+  .dots-background {
+    @apply fixed inset-0 z-0 pointer-events-none;
+    background-image: 
+      repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(140, 150, 120, 0.03) 2px, rgba(140, 150, 120, 0.03) 4px),
+      repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(140, 150, 120, 0.03) 2px, rgba(140, 150, 120, 0.03) 4px),
+      radial-gradient(circle at 20% 50%, rgba(140, 160, 100, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(120, 140, 80, 0.08) 0%, transparent 50%);
+    animation: drift 20s linear infinite;
+  }
+
+  @keyframes drift {
+    0% {
+      transform: translate(0, 0);
+    }
+    100% {
+      transform: translate(40px, 40px);
+    }
+  }
+
+  .typewriter-text {
+    @apply overflow-hidden whitespace-nowrap;
+    animation: typewriter 2.5s steps(40, end) 1 forwards;
+  }
+
+  .typewriter-text::after {
+    @apply ml-0.5;
+    content: "|";
+    animation: blink 0.75s infinite;
+    font-weight: 300;
+    opacity: 0.7;
+  }
+
+  .modal-overlay {
+    @apply fixed inset-0 bg-black/40 z-40 flex items-center justify-center;
+    animation: fade-in 0.2s ease-out;
+  }
+
+  .modal-content {
+    @apply bg-white rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] max-w-2xl w-full mx-4;
+    animation: fade-in-scale 0.2s ease-out;
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
